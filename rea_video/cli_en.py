@@ -111,6 +111,13 @@ HELP = {
     "drive.max": "maximum segment length in seconds, default 15; Kling allows up to 30",
     "drive.join": "put generated segments (default drive/results.json) back and write remake/mine.json",
 
+    "remotion": "write a Remotion rebuild prompt: remake/remotion/PROMPT.md with a frame-exact timeline (data/timeline.json), sound tracks, asset slots and reference frames; nothing is generated or billed",
+    "remotion.out_dir": _OUT_DIR,
+    "remotion.prompt_lang": "language of the prompt: en (default) / id (Indonesian)",
+    "remotion.brief": "what to change (topic, product, copy ...), placed at the top of the prompt",
+    "remotion.dest": "output directory (default: <decompose dir>/remake/remotion)",
+    "remotion.reset": "copy the sound tracks again (files already in public/ are kept by default)",
+
     "summary": "print a compact breakdown (low-confidence shots are flagged)",
     "videomd": "regenerate the model-readable package (VIDEO.md + video/) from breakdown.json; decompose and apply-review do this automatically",
     "videomd.check": "only validate the directory against the VIDEO.md spec (https://github.com/videomd/videomd), without rewriting",

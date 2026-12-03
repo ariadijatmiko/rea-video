@@ -61,6 +61,7 @@ You can also hook up a video-capable model (Gemini or Doubao both work) by givin
 
 ## Updates
 
+- **2026-12-03**: New `rea-video remotion` command: turns a breakdown into a ready-to-paste Remotion rebuild prompt, in English or Indonesian, with a frame-exact timeline.
 - **2026-11-21**: Clearer report layout. Remake plans default to the official MiniMax H3 and follow the model you name.
 - **2026-11-19**: Magic videos: finds the reveal of each trick, frame by frame with a slow-motion clip. Highlights (twists, climaxes, goofs) when you ask for them.
 - **2026-11-17**: Better timing of cuts and moves.
@@ -131,6 +132,35 @@ All real footage: an overhead phone rig, one rug, one camera position, no voice-
 </td>
 </tr>
 </table>
+
+## Remotion prompt
+
+When you ask for a remake, the agent's final deliverable is a prompt for building the video with [Remotion](https://www.remotion.dev). You can also create it yourself from any breakdown:
+
+```bash
+rea-video decompose ref.mp4 -o out/ref --lang en
+rea-video remotion out/ref                                   # English prompt (default)
+rea-video remotion out/ref --prompt-lang id \
+  --brief "Change the topic to a coffee promo"                # Indonesian prompt, with your changes on top
+```
+
+It writes `out/ref/remake/remotion/`:
+
+| File | What it is |
+|---|---|
+| `PROMPT.md` | The prompt: composition spec, project setup, rules, one card per shot, sound and an acceptance checklist |
+| `data/timeline.json` | Frame-exact timeline of shots, captions, stickers and sound effects, imported by the project |
+| `public/audio/` | Sound tracks and sound-effect clips from the reference |
+| `public/footage/` | Slots for pictures code can't draw (filmed, AI, 3D, stills); missing ones render as placeholders |
+| `reference/` | Key frames of the original, to look at only |
+
+Open that folder in Claude Code, Codex, Cursor or another coding agent and say "build what PROMPT.md describes". Clips listed in `remake/mine.json` or `remake/results.json` are copied in automatically.
+
+- The command itself generates nothing and costs nothing. Footage slots still need your own or generated clips.
+- Shots reviewed with a vision model or by an agent that can see images give a much more detailed prompt.
+- `--prompt-lang` sets the language of the instructions. Technique notes stay in English, and shot descriptions stay in the breakdown's language.
+- The audio comes from the reference video: replace it before publishing unless you own the rights.
+- Remotion is not free for everyone: larger companies need a [commercial license](https://www.remotion.dev/license).
 
 ## Remakes
 
@@ -215,7 +245,7 @@ No. Tools-only mode is offline and free, and already accurate on original files.
 <details>
 <summary>Can it remake the whole video automatically?</summary>
 
-Partly. With [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) installed, AI shots are generated and placed back on the original timeline automatically. You film the live shots from the shooting plan, and the agent writes the code shots as a Remotion project. See [docs/replicate.md](docs/replicate.md).
+Partly. With [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) installed, AI shots are generated and placed back on the original timeline automatically. You film the live shots from the shooting plan, and the agent writes the code shots as a Remotion project, starting from the [Remotion prompt](#remotion-prompt). See [docs/en/replicate.md](docs/en/replicate.md).
 
 </details>
 

@@ -551,6 +551,22 @@ def cmd_remake(args) -> int:
     return _capsule_command(args, ["assemble", str(out)] + (["--no-overlays"] if args.no_overlays else []))
 
 
+def cmd_remotion(args) -> int:
+    from .remotion_prompt import remotion_prompt
+
+    out = Path(args.out_dir).expanduser().resolve()
+    if not (out / "breakdown.json").is_file():
+        raise SystemExit(U(f"rea-video: {out} 下没有 breakdown.json，先运行 decompose", f"rea-video: no breakdown.json in {out}, run decompose first"))
+    dest = Path(args.dest).expanduser().resolve() if args.dest else None
+    try:
+        res = remotion_prompt(out, lang=args.prompt_lang, brief=args.brief, dest=dest, reset=args.reset)
+    except ValueError as exc:
+        print(f"rea-video: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+    return 0
+
+
 def cmd_code_remake(args) -> int:
     from .code_remake import code_remake
 
@@ -1022,6 +1038,14 @@ def main(argv: list[str] | None = None) -> int:
     cr.add_argument("--no-render", action="store_true", help="只写工程，不渲染")
     cr.add_argument("--no-compare", action="store_true", help="渲染后不打分")
     cr.set_defaults(func=cmd_code_remake)
+
+    rp = sub.add_parser("remotion", help="出 Remotion 复刻提示词：remake/remotion/PROMPT.md，附帧级时间线（data/timeline.json）、音轨、素材位和参考帧；不生成、不计费")
+    rp.add_argument("out_dir", help="decompose 的输出目录")
+    rp.add_argument("--prompt-lang", choices=("en", "id"), default="en", help="提示词语言：en（默认）/ id 印尼语")
+    rp.add_argument("--brief", help="要改的地方（换主题、换产品、换文案……），写进提示词最前面")
+    rp.add_argument("--dest", help="输出目录（默认 <拆解目录>/remake/remotion）")
+    rp.add_argument("--reset", action="store_true", help="重新复制音轨（默认保留 public/ 里已有的文件）")
+    rp.set_defaults(func=cmd_remotion)
 
     dv = sub.add_parser("drive", help="舞蹈 / 动作镜头的驱动视频：擦掉字幕贴纸、在动作停顿处切段（drive/seg_XX.mp4），喂动作迁移或参考视频模型；--join 把生成好的段拼回原时间线")
     dv.add_argument("out_dir", help="decompose 的输出目录")

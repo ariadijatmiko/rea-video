@@ -122,6 +122,7 @@ rea-video capsule-draft out/ref/breakdown.json --capsule-root $CC --capsule-name
 | `plan OUT_DIR [--model ID] [--generate ai\|all]` | 按复刻意图 `remake/intent.yaml`（模型、整条重做还是只做 AI 镜头、换什么）出报告第二部分：生成单元、每次喂什么、提示词草稿和方案检查；`remake/prompts.json` 里按模型写好的最终提示词会做格式检查；拆解结果不变 |
 | `remake-plan` | 把方案里的生成单元写成任务和交接文件 |
 | `remake` / `assemble` | 转交 capsule-cinema 拼回成片并验收 |
+| `remotion OUT_DIR [--prompt-lang en\|id] [--brief TEXT] [--dest DIR] [--reset]` | 出 Remotion 复刻提示词 `remake/remotion/PROMPT.md`，附帧级时间线、音轨、素材位和参考帧；不生成、不计费 |
 | `remake-run JOBS [--dry-run] [--only G2\|2,5\|shot_002] [--capsule-root]` | 转交 capsule-cinema 执行复刻任务（会计费）；有任务没生成出视频时退出码非 0 |
 | `capsule-draft breakdown.json` | 生成 capsule-cinema 胶囊草稿 |
 
